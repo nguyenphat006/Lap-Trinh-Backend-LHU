@@ -1,7 +1,7 @@
 # Nhật ký bài làm — Buổi 01: Tổng quan Backend và Prompt CTCO
 
 - Họ tên: Nguyễn Đăng Phát
-- MSSV: 5266000162
+- MSSV: 526000162
 
 ## 1. Phiên bản công cụ
 
