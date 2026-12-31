@@ -2,7 +2,7 @@
 
 API Quản lý sinh viên (Express + TypeScript + Sequelize 6) đọc / ghi dữ liệu thật trong SQL Server.
 
-- Họ tên: Nguyễn Đăng Phát — MSSV: 5266000162
+- Họ tên: Nguyễn Đăng Phát — MSSV: 526000162
 
 ## 1. Chuẩn bị SQL Server
 

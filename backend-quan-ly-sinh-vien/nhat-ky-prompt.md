@@ -1,7 +1,7 @@
 # Nhật ký Prompt CTCO — Chương 2: Kiến trúc dự án Node.js
 
 - Họ tên: Nguyễn Đăng Phát
-- MSSV: 5266000162
+- MSSV: 526000162
 
 ## 1. Môi trường
 
@@ -122,7 +122,7 @@ Ba body mẫu AI đưa ra:
 
 ## C3.1 Checkpoint 0
 
-- Tiếp tục đúng project `backend-quan-ly-sinh-vien` của Chương 2 (không `pnpm init` lại). Bản Chương 2 được giữ lại trong file nộp `5266000162_NguyenDangPhat_Chuong02.zip`.
+- Tiếp tục đúng project `backend-quan-ly-sinh-vien` của Chương 2 (không `pnpm init` lại). Bản Chương 2 được giữ lại trong file nộp `526000162_NguyenDangPhat_Chuong02.zip`.
 - `node -v` = `v26.13.0`, `pnpm -v` = `10.25.0`; `pnpm build` 0 lỗi; GET `/`, `/api/v1/sinh-vien`, `/api/v1/sinh-vien/SV001` chạy đúng trước khi đổi sang Database.
 - SQL Server 2022 (instance mặc định) nghe TCP `127.0.0.1,1433`, bật chế độ SQL + Windows Authentication.
 
