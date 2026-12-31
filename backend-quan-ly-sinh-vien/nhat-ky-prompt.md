@@ -1,7 +1,7 @@
 # Nhật ký Prompt CTCO — Chương 2: Kiến trúc dự án Node.js
 
 - Họ tên: Nguyễn Đăng Phát
-- MSSV: 5266000162
+- MSSV: 526000162
 
 ## 1. Môi trường
 
