@@ -1,0 +1,498 @@
+{
+  "info": {
+    "name": "Quan-ly-sinh-vien (Chuong 3)",
+    "description": "Chạy theo thứ tự. Thư mục 3 cần dừng Node.js (Ctrl+C) rồi pnpm dev/pnpm start lại trước khi chạy.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET",
+      "item": [
+        {
+          "name": "GET / - server hoạt động",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success = true', () => pm.expect(body.success).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/"
+          }
+        },
+        {
+          "name": "GET danh sách",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success = true', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('data là array có SV001, SV002', () => { pm.expect(body.data).to.be.an('array'); const ma = body.data.map(s => s.maSV); pm.expect(ma).to.include.members(['SV001', 'SV002']); });",
+                  "pm.test('Mỗi phần tử đủ 4 trường', () => body.data.forEach(s => pm.expect(s).to.have.all.keys('maSV', 'hoTen', 'email', 'maLop')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/sinh-vien"
+          }
+        },
+        {
+          "name": "GET SV001",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Đúng dữ liệu SV001', () => pm.expect(body.data).to.eql({ maSV: 'SV001', hoTen: 'Minh Nhật', email: 'minhnhat@example.com', maLop: '25CT114' }));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/sinh-vien/SV001"
+          }
+        },
+        {
+          "name": "GET SV999 - 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));",
+                  "pm.test('success = false, data = null', () => { pm.expect(body.success).to.eql(false); pm.expect(body.data).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/sinh-vien/SV999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. POST",
+      "item": [
+        {
+          "name": "POST SV003 - 201",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Trả đúng SV003', () => pm.expect(body.data).to.eql({\"maSV\":\"SV003\",\"hoTen\":\"Ngọc Mai\",\"email\":\"ngocmai@example.com\",\"maLop\":\"25CT114\"}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sinh-vien",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maSV\": \"SV003\",\n  \"hoTen\": \"Ngọc Mai\",\n  \"email\": \"ngocmai@example.com\",\n  \"maLop\": \"25CT114\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST SV003 lần 2 - 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 409', () => pm.response.to.have.status(409));",
+                  "pm.test('success = false, data = null', () => { pm.expect(body.success).to.eql(false); pm.expect(body.data).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sinh-vien",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maSV\": \"SV003\",\n  \"hoTen\": \"Ngọc Mai\",\n  \"email\": \"ngocmai@example.com\",\n  \"maLop\": \"25CT114\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET danh sách - chỉ một SV003",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('SV003 xuất hiện đúng 1 lần', () => pm.expect(body.data.filter(s => s.maSV === 'SV003').length).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/sinh-vien"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Persistence (restart Node.js trước)",
+      "item": [
+        {
+          "name": "GET SV003 sau restart - 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('SV003 vẫn còn sau restart', () => pm.expect(body.data).to.eql({\"maSV\":\"SV003\",\"hoTen\":\"Ngọc Mai\",\"email\":\"ngocmai@example.com\",\"maLop\":\"25CT114\"}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/sinh-vien/SV003"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Validation",
+      "item": [
+        {
+          "name": "400 - thiếu hoTen, maLop",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success = false, data = null', () => { pm.expect(body.success).to.eql(false); pm.expect(body.data).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sinh-vien",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maSV\": \"SV004\",\n  \"hoTen\": \"  \",\n  \"email\": \"an@example.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "400 - maSV sai định dạng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success = false, data = null', () => { pm.expect(body.success).to.eql(false); pm.expect(body.data).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sinh-vien",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maSV\": \"ABC12\",\n  \"hoTen\": \"An\",\n  \"email\": \"an@example.com\",\n  \"maLop\": \"25CT114\"\n}"
+            }
+          }
+        },
+        {
+          "name": "400 - email sai",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success = false, data = null', () => { pm.expect(body.success).to.eql(false); pm.expect(body.data).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sinh-vien",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maSV\": \"SV005\",\n  \"hoTen\": \"An\",\n  \"email\": \"an-at-example\",\n  \"maLop\": \"25CT114\"\n}"
+            }
+          }
+        },
+        {
+          "name": "400 - hoTen dài hơn 150 ký tự",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success = false, data = null', () => { pm.expect(body.success).to.eql(false); pm.expect(body.data).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sinh-vien",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maSV\": \"SV006\",\n  \"hoTen\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"email\": \"an@example.com\",\n  \"maLop\": \"25CT114\"\n}"
+            }
+          }
+        },
+        {
+          "name": "400 - email dài hơn 254 ký tự",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success = false, data = null', () => { pm.expect(body.success).to.eql(false); pm.expect(body.data).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sinh-vien",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maSV\": \"SV007\",\n  \"hoTen\": \"An\",\n  \"email\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com\",\n  \"maLop\": \"25CT114\"\n}"
+            }
+          }
+        },
+        {
+          "name": "400 - maLop dài hơn 50 ký tự",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success = false, data = null', () => { pm.expect(body.success).to.eql(false); pm.expect(body.data).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sinh-vien",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maSV\": \"SV008\",\n  \"hoTen\": \"An\",\n  \"email\": \"an@example.com\",\n  \"maLop\": \"LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL\"\n}"
+            }
+          }
+        },
+        {
+          "name": "400 - JSON hỏng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success = false, data = null', () => { pm.expect(body.success).to.eql(false); pm.expect(body.data).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sinh-vien",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"maSV\": \"SV010\","
+            }
+          }
+        },
+        {
+          "name": "400 - mã lớp không tồn tại (mở rộng)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success = false, data = null', () => { pm.expect(body.success).to.eql(false); pm.expect(body.data).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sinh-vien",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maSV\": \"SV009\",\n  \"hoTen\": \"An\",\n  \"email\": \"an@example.com\",\n  \"maLop\": \"99XX999\"\n}"
+            }
+          }
+        },
+        {
+          "name": "404 - URL không tồn tại",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));",
+                  "pm.test('success = false, data = null', () => { pm.expect(body.success).to.eql(false); pm.expect(body.data).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/khong-co"
+          }
+        },
+        {
+          "name": "Không lưu bản ghi lỗi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Không có SV004..SV010 trong Database', () => { const ma = body.data.map(s => s.maSV); ['SV004','SV005','SV006','SV007','SV008','SV009','SV010'].forEach(m => pm.expect(ma).to.not.include(m)); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/sinh-vien"
+          }
+        }
+      ]
+    }
+  ]
+}

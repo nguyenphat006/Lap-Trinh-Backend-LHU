@@ -1,0 +1,96 @@
+newman
+
+Quan-ly-sinh-vien - Chuong 4 (12 ca phu luc)
+
+→ Ca 1 - GET danh sách → 200
+  GET http://localhost:5000/api/v1/sinh-vien [200 OK, 1.17kB, 140ms]
+  √  Nhận 200
+  √  data là array, chưa có SV003
+
+→ Ca 2 - POST SV003, đủ 4 trường → 201
+  POST http://localhost:5000/api/v1/sinh-vien [201 Created, 1.07kB, 23ms]
+  √  Nhận 201
+  √  Trả đúng SV003 vừa thêm
+
+→ Ca 3 - POST SV003 lần nữa → 409
+  POST http://localhost:5000/api/v1/sinh-vien [409 Conflict, 992B, 4ms]
+  √  Nhận 409
+  √  success = false, data = null
+
+→ Ca 4 - POST thiếu hoTen → 400
+  POST http://localhost:5000/api/v1/sinh-vien [400 Bad Request, 980B, 2ms]
+  √  Nhận 400
+  √  success = false, data = null
+  √  Báo thiếu hoTen
+
+→ Ca 5 - GET SV003 → 200
+  GET http://localhost:5000/api/v1/sinh-vien/SV003 [200 OK, 1.07kB, 4ms]
+  √  Nhận 200
+  √  Tên đang nhập sai: Ngọc Mây
+
+→ Ca 6 - PUT SV003, đủ 3 trường → 200
+  PUT http://localhost:5000/api/v1/sinh-vien/SV003 [200 OK, 1.05kB, 12ms]
+  √  Nhận 200
+  √  message = Đã cập nhật
+  √  Đã sửa thành Ngọc Mai
+
+→ Ca 7 - PUT SV003, thiếu email → 400
+  PUT http://localhost:5000/api/v1/sinh-vien/SV003 [400 Bad Request, 980B, 2ms]
+  √  Nhận 400
+  √  success = false, data = null
+  √  Báo thiếu email
+
+→ Sau ca 7 - GET SV003: dữ liệu còn nguyên
+  GET http://localhost:5000/api/v1/sinh-vien/SV003 [200 OK, 1.07kB, 3ms]
+  √  Nhận 200
+  √  Không bị ghi đè bởi ca 7
+
+→ Ca 8 - PUT SV999, đủ 3 trường → 404
+  PUT http://localhost:5000/api/v1/sinh-vien/SV999 [404 Not Found, 985B, 5ms]
+  √  Nhận 404
+  √  success = false, data = null
+
+→ Ca 9 - GET SV999 → 404
+  GET http://localhost:5000/api/v1/sinh-vien/SV999 [404 Not Found, 985B, 5ms]
+  √  Nhận 404
+  √  success = false, data = null
+
+→ Ca 10 - DELETE SV003 → 200
+  DELETE http://localhost:5000/api/v1/sinh-vien/SV003 [200 OK, 957B, 9ms]
+  √  Nhận 200
+  √  message = Đã xóa, data = null
+
+→ Ca 11 - GET SV003 → 404
+  GET http://localhost:5000/api/v1/sinh-vien/SV003 [404 Not Found, 985B, 6ms]
+  √  Nhận 404
+  √  success = false, data = null
+
+→ Ca 12 - DELETE SV003 lần nữa → 404
+  DELETE http://localhost:5000/api/v1/sinh-vien/SV003 [404 Not Found, 985B, 4ms]
+  √  Nhận 404
+  √  success = false, data = null
+
+→ Kết thúc - bảng còn SV001, SV002
+  GET http://localhost:5000/api/v1/sinh-vien [200 OK, 1.17kB, 3ms]
+  √  Nhận 200
+  √  Chỉ còn SV001, SV002
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                14 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                14 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                31 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1072ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 1.68kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 15ms [min: 2ms, max: 140ms, s.d.: 34ms] │
+└────────────────────────────────────────────────────────────────┘
